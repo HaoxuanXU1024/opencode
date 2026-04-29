@@ -39,6 +39,7 @@ import { CommandProvider, useCommandDialog } from "@tui/component/dialog-command
 import { DialogAgent } from "@tui/component/dialog-agent"
 import { DialogSessionList } from "@tui/component/dialog-session-list"
 import { DialogConsoleOrg } from "@tui/component/dialog-console-org"
+import { DialogAntigravityQuotas } from "@tui/component/dialog-antigravity-quotas"
 import { KeybindProvider, useKeybind } from "@tui/context/keybind"
 import { ThemeProvider, useTheme } from "@tui/context/theme"
 import { Home } from "@tui/routes/home"
@@ -565,6 +566,18 @@ function App(props: { onSnapshot?: () => Promise<string[]> }) {
       },
       onSelect: () => {
         dialog.replace(() => <DialogProviderList />)
+      },
+      category: "Provider",
+    },
+    {
+      title: "Check Antigravity quotas",
+      value: "provider.antigravity.quotas",
+      slash: {
+        name: "quotas",
+        aliases: ["quota", "antigravity-quotas"],
+      },
+      onSelect: () => {
+        dialog.replace(() => <DialogAntigravityQuotas />)
       },
       category: "Provider",
     },
